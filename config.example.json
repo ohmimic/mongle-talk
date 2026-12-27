@@ -1,6 +1,7 @@
 {
-  "provider": "codex",
-  "cliPath": "",
-  "model": "",
-  "timeoutMs": 90000
+  "providers": {
+    "codex":  { "enabled": true, "cliPath": "", "model": "", "timeoutMs": 90000 },
+    "claude": { "enabled": true, "cliPath": "", "model": "", "timeoutMs": 90000 },
+    "qwen":   { "enabled": true, "cliPath": "", "model": "", "timeoutMs": 90000 }
+  }
 }
