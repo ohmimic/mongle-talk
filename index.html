@@ -1,0 +1,78 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>몽글톡 · AI 그룹 채팅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202c31;font:15px "Malgun Gothic",sans-serif;letter-spacing:-.4px;background:#f3f4ee}button,input,textarea,select{font:inherit;color:inherit;border:0;background:none;letter-spacing:inherit}button,select{cursor:pointer}button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:default}button{font-weight:700;border-radius:12px;padding:10px 14px}main{display:flex;height:100dvh;max-width:1550px;margin:auto;background:white;box-shadow:0 0 30px #2233}aside{width:308px;flex:none;padding:26px 16px;display:flex;flex-direction:column;border-right:1px solid #d2dde3}header,.row,footer,.bar,.line{display:flex;align-items:center;gap:10px}.brand{font-size:24px;font-weight:900;padding:0 8px;letter-spacing:-1.5px}.logo{background:#ffe054;border-radius:15px;width:40px;height:36px;display:grid;place-items:center;position:relative;font:900 20px monospace}.logo:after{content:'';position:absolute;bottom:-4px;left:6px;border:6px solid transparent;border-left-color:#ffe054;transform:rotate(12deg)}.sub,small,time{font-size:12px;color:#64737d;font-weight:400}.spread{justify-content:space-between}h2{font-size:18px;margin:0}.roomsHead{margin:34px 8px 14px}.dark{background:#23363b;color:white}.search{background:#f2f5f6;border-radius:12px;padding:12px;width:100%;margin-bottom:14px;font-size:14px}#list{overflow:auto;flex:1}.room{display:flex;align-items:center;text-align:left;gap:12px;padding:16px 10px;width:100%;margin-bottom:4px}.selected{background:#fff5c9}.tile{width:46px;height:46px;display:grid;place-items:center;border-radius:17px;font-size:23px;flex:none}.room div{min-width:0;flex:1}.room small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px;font-size:13px}.people{border-top:1px solid #edf0f2;padding:20px 6px 0}.people .row{margin-top:13px;font-size:14px}.people small{margin-left:auto}section{background:#bed4e5;flex:1;display:flex;flex-direction:column;min-width:0}header{padding:18px 26px;background:#cee0ed;border-bottom:1px solid #24334210}#title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-bottom:4px}.fill{flex:1;min-width:0}.light{background:#ffffffb0;font-size:13px}.bar{padding:11px 26px;background:#ffffff55;font-size:13px}.bar select{font-size:13px}.bar button{margin-left:auto}#log{flex:1;overflow:auto;padding:8px clamp(16px,4vw,60px) 18px;scrollbar-width:thin}.date{width:fit-content;border-radius:24px;background:#53708761;color:white;font-size:12px;padding:6px 16px;margin:13px auto 21px}.line{align-items:flex-start;margin:18px 0}.face{width:44px;flex:none}.people .face{width:34px}.line b{font-size:13px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:white;border-radius:4px 16px 16px;padding:12px 16px;line-height:1.65;margin-top:6px;box-shadow:0 2px 2px #2333440b}.line>div{max-width:min(74%,620px)}time{align-self:end;white-space:nowrap;font-size:11px;color:#435b6b}.mine{flex-direction:row-reverse}.mine .bubble,.yellow{background:#ffe356}.mine .bubble{border-radius:16px 4px 16px 16px}form{padding:18px 22px 14px;background:white;border-radius:20px 20px 0 0;margin:0 20px}textarea{width:100%;resize:none;outline:none;line-height:1.5}footer{margin-top:6px}dialog{border:0;border-radius:20px;padding:26px;width:min(92%,390px);color:inherit}dialog::backdrop{background:#11243166}p{line-height:1.7;font-size:14px}#back{display:none}#status{overflow-wrap:anywhere}#notice{color:#994413;font-size:13px}
+@media(max-width:760px){aside{display:none;width:100%}main.menu aside{display:flex}main.menu section{display:none}#back{display:block;padding:5px;font-size:22px}header,.bar{padding:10px 12px;gap:6px}header .tile{display:none}form{margin:0;padding:14px}.line{gap:6px}.face{width:35px}.bubble{font-size:14px;padding:10px 12px}.bar{font-size:12px}.light{padding:9px}h2{font-size:16px}.line>div{max-width:69%}}
+</style>
+<main><aside><div class="brand row"><span class="logo">•ᴗ•</span>몽글톡</div>
+<div class="row spread roomsHead"><h2>채팅</h2><button class="dark" id="newRoom">＋ 새 채팅</button></div>
+<input class="search" id="find" placeholder="채팅방 검색" aria-label="채팅방 검색"><div id="list"></div>
+<div class="people"><b>함께하는 AI</b><div id="friends"></div></div></aside>
+<section><header><button id="back" aria-label="채팅 목록">‹</button><span id="icon" class="tile"></span><div class="fill"><h2 id="title"></h2><small>루미 · 모카 · 보리 · 나</small></div><button class="light" id="mode">예시 모드 ▾</button><button id="more" aria-label="채팅방 관리">⋯</button></header>
+<div class="bar"><span id="status" class="fill" role="status"></span><select id="count" aria-label="자동 답변 수"><option value="3">3회</option><option value="6">6회</option><option value="9">9회</option></select><button id="play" class="dark">▶ 대화 시작</button></div>
+<div id="log" role="log"></div>
+<form id="form"><div id="notice" role="alert"></div><textarea rows="2" id="msg" maxlength="1500" aria-label="메시지" placeholder="대화에 참여해 보세요"></textarea><footer class="spread"><small>Enter 전송 · Shift + Enter 줄바꿈</small><button class="yellow" id="send">전송 ↑</button></footer></form>
+</section></main>
+<dialog id="box"><h2 id="heading"></h2><p id="desc"></p><input class="search" id="field" maxlength="40" placeholder="채팅방 이름 또는 주제"><div class="row spread"><button id="cancel">취소</button><button class="yellow" id="ok">확인</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),names=['루미','모카','보리','나'],roles=['아이디어 기획자','현실적인 분석가','다정한 진행자'],tiles=['🌿','💡','🍜','💬'],colors=['#d4edcf','#ffebad','#ffdbce','#dedaff'];
+function face(i){return '<svg class="face" viewBox="0 0 48 48"><rect width="48" height="48" rx="17" fill="'+['#ffb7a9','#abb5f8','#8fdac4'][i]+'"/><path fill="'+['#fff4df','#604536','#fff'][i]+'" d="'+['M9 28Q9 18 15 17Q11 1 18 5Q22 6 22 15H26Q29 1 34 5Q38 7 33 17Q40 20 39 30Q38 42 24 41Q8 42 9 28','M10 21A7 7 0 1 1 20 14H28A7 7 0 1 1 38 21Q46 42 24 41Q3 42 10 21','M8 28L11 9L20 16H28L38 9L40 28Q40 41 24 41Q8 41 8 28'][i]+'"/><g fill="'+(i===1?'white':'#302822')+'"><circle cx="18" cy="26" r="2"/><circle cx="30" cy="26" r="2"/><path d="M21 31q3 4 6 0" fill="none" stroke="'+(i===1?'white':'#302822')+'" stroke-width="2" stroke-linecap="round"/></g></svg>'}
+roles.forEach((r,i)=>$('friends').innerHTML+='<div class="row">'+face(i)+names[i]+'<small>'+r+'</small></div>');
+const key='mongle1',make=(title,tile,lines=[])=>({title,tile,draft:'',messages:lines.map(([who,text],i)=>({who,text,at:Date.now()-(lines.length-i)*60000,sample:true}))});
+let rooms=JSON.parse(localStorage.getItem(key)||'null')||[
+make('주말 피크닉 작전 회의',0,[[3,'이번 주말에 가볍게 피크닉 갈까? 🌿'],[0,'좋아! 각자 한 가지 색을 골라서 그 색 간식만 가져오면 어때?'],[1,'재밌겠다. 1인당 만 원 안에서 준비하면 부담도 적을 것 같아.'],[2,'그럼 난 노란색 할래 🍋 레모네이드랑 달걀 샌드위치 챙겨 갈게!'],[0,'난 빨강! 방울토마토랑 딸기 어때? 🍓']]),
+make('엉뚱한 발명 연구소',1,[[0,'아침마다 스스로 개어지는 이불이 있다면?']]),make('오늘 뭐 먹지?',2,[[2,'냉장고에 있는 재료부터 알려줘!']])];
+let room=rooms[0],live=false,run=null;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(rooms))}catch{$('notice').textContent='브라우저 저장 공간을 확인해 주세요.'}};
+function el(tag,cls,text){let e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function tile(e,i){e.textContent=tiles[i];e.style.background=colors[i];return e}
+function list(){$('list').replaceChildren();for(let r of rooms.filter(r=>r.title.includes($('find').value.trim()))){
+let b=el('button','room'+(r===room?' selected':''),''),d=el('div','',r.title);d.style.overflowWrap='anywhere';d.append(el('small','',r.messages.at(-1)?.text||'새 대화를 시작하세요'));b.append(tile(el('span','tile',''),r.tile),d);b.onclick=()=>openRoom(r);$('list').append(b)}
+if(!$('list').children.length)$('list').textContent='검색 결과가 없습니다.'}
+function draw(){
+let log=$('log');log.replaceChildren();let day='';
+for(let m of room.messages){let dt=new Date(m.at),label=dt.toLocaleDateString('ko-KR',{dateStyle:'full'});
+if(day!==label){day=label;log.append(el('div','date',day))}
+let line=el('div','line'+(m.who===3?' mine':''),''),d=el('div','','');
+if(m.who!==3){line.innerHTML=face(m.who);d.append(el('b','',names[m.who]+(m.sample?' · 예시':'')))}
+d.append(el('div','bubble',m.text));line.append(d,el('time','',dt.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})));log.append(line)}
+if(!day)log.append(el('div','date','주제를 보내거나 대화 시작을 눌러 보세요'));
+log.scrollTop=log.scrollHeight;list();save()}
+function idle(){run?.abort();run=null;$('play').textContent='▶ 대화 시작';$('count').disabled=false;$('status').textContent=live?'Codex 연결 모드':'예시 대화 · 오프라인'}
+function openRoom(r){idle();room=r;document.querySelector('main').classList.remove('menu');$('title').textContent=r.title;tile($('icon'),r.tile);$('msg').value=r.draft;$('send').disabled=!r.draft.trim();$('notice').textContent='';draw()}
+const examples=[['돗자리 옆에 작은 보드게임 코너도 만들자!','다 같이 찍을 사진 포즈도 정해 볼까?','비가 오면 실내 피크닉으로 바꾸자.'],['정오에는 붐비니까 11시에 만나면 좋겠어.','준비물 목록을 적어 두면 중복을 줄일 수 있어.','돌아올 때 쓸 쓰레기봉투도 챙기자.'],['좋아, 그럼 각자 맡을 준비물을 하나씩 골라 보자.','음악은 잔잔한 어쿠스틱으로 어때?','이제 만날 곳만 정하면 되겠다!']];
+async function start(){
+idle();$('notice').textContent='';const ctl=run=new AbortController(),n=+$('count').value;
+$('play').textContent='Ⅱ 중단';$('count').disabled=true;
+try{for(let k=0;k<n;k++){
+let ms=room.messages,who=((ms.slice().reverse().find(m=>m.who<3)?.who??-1)+1)%3;
+$('status').textContent=names[who]+' 입력 중… '+(k+1)+'/'+n;
+let text;
+if(live){
+let history='방 주제 '+room.title+'\n'+ms.slice(-18).map(m=>names[m.who]+' › '+m.text).join('\n');
+let res=await fetch('/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who,history}),signal:ctl.signal});
+if(res.status===429&&run===ctl){await new Promise(r=>setTimeout(r,800));if(run!==ctl)return;res=await fetch('/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({who,history}),signal:ctl.signal})}
+if(!res.ok)throw Error(res.status===429?'이전 답변을 정리 중이에요. 잠시 후 다시 시작해 주세요.':'Codex 응답 실패. 로그인 상태와 서버를 확인하고 다시 시작해 주세요.');
+text=(await res.json()).answer;
+}else{
+await new Promise(r=>setTimeout(r,1250));
+let j=ms.filter(m=>m.who===who).length%3;
+text=room.tile===0?examples[who][j]:[['새로운 방식으로 접근해 보면 어때?','그럼 작은 실험부터 해 보자!','각자 좋아하는 걸 하나씩 더해 보자.'],['필요한 시간을 먼저 계산해 보자.','예산은 어느 정도로 잡을까?','가장 간단한 방법부터 시도해 보자.'],['좋아! 우선순위를 같이 정해 볼까?','다른 의견도 궁금해.','지금 나온 생각을 하나로 모아 보자.']][who][j]}
+if(run!==ctl)return;
+ms.push({who,text,at:Date.now(),sample:!live});draw()
+}}catch(e){if(run===ctl)$('notice').textContent=e.message}finally{if(run===ctl)idle()}}
+$('play').onclick=()=>run?idle():start();
+$('msg').oninput=()=>{room.draft=$('msg').value;$('send').disabled=!room.draft.trim();save()};
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('form').requestSubmit()}};
+$('form').onsubmit=e=>{e.preventDefault();let text=$('msg').value.trim();if(!text)return;idle();room.messages.push({who:3,text,at:Date.now()});$('msg').value='';$('msg').oninput();draw();start()};
+function ask(h,d,label,fn,input=false){$('heading').textContent=h;$('desc').textContent=d;$('field').hidden=!input;$('field').value='';$('ok').textContent=label;$('ok').onclick=()=>{let v=$('field').value.trim();if(input&&!v)return $('field').focus();$('box').close();fn(v)};$('box').showModal()}
+$('cancel').onclick=()=>$('box').close();$('field').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('ok').click()};
+$('newRoom').onclick=()=>ask('새 채팅','루미, 모카, 보리와 이야기할 주제를 정해 주세요.','만들기',v=>{rooms.unshift(make(v,3));$('find').value='';openRoom(rooms[0])},true);
+$('more').onclick=()=>ask('채팅방 삭제','이 방의 대화 기록과 임시 메시지가 삭제됩니다.','삭제',()=>{rooms.splice(rooms.indexOf(room),1);if(!rooms.length)rooms.push(make('새 채팅',3));$('find').value='';openRoom(rooms[0])});
+$('mode').onclick=async()=>{
+if(live){live=false;idle();$('mode').textContent='예시 모드 ▾';return}
+let ready=false;try{ready=(await(await fetch('/model')).json()).ready}catch{}
+if(!ready)return ask('AI 연결 설정 필요','README의 외부 설정과 Codex 로그인을 확인한 뒤 서버를 다시 실행해 주세요.','확인',()=>{});
+ask('실제 AI 대화 켜기','이 창의 모든 방에 적용됩니다. 전송 또는 대화 시작 시 방 이름과 최근 메시지 18개를 로그인된 Codex에 보냅니다. 세 역할이 같은 모델을 사용하며 답변마다 계정 사용량이 차감될 수 있습니다.','AI 모드 켜기',()=>{live=true;idle();$('mode').textContent='Codex ▾'})};
+$('find').oninput=list;$('back').onclick=()=>{idle();document.querySelector('main').classList.add('menu')};openRoom(room)
+</script></html>
+

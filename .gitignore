@@ -1,0 +1,16 @@
+# Local configuration, credentials and generated files
+config*.json
+!config.example.json
+.env*
+*.local
+*.log
+*.pem
+*.key
+*.zip
+node_modules/
+.mongle/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
